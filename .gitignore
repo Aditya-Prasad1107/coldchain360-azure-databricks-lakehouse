@@ -1,20 +1,24 @@
-# Databricks
-.databricks/
-.bundle/
+# Environment & Secrets (Never commit credentials)
+.env
+.env.*
+*.secret
+*.pem
+*.key
+secrets.json
 
-# Python
+# Python & Jupyter
 __pycache__/
 *.py[cod]
+*$py.class
+.ipynb_checkpoints/
 .venv/
 venv/
 
-# Local configuration and secrets
-.env
-*.env
-*.pem
-*.key
+# Databricks local metadata
+.databricks/
 
-# Editor and OS files
+# OS & Editor files
+.DS_Store
+Thumbs.db
 .vscode/
 .idea/
-.DS_Store
