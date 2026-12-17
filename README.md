@@ -8,12 +8,12 @@
 
 Imagine shipping a batch of cancer medication (*Trastuzumab*) or insulin across India in the middle of a summer heatwave. That medicine must stay strictly between **2°C and 8°C**. 
 
-If a refrigerated truck’s compressor fails—or a driver leaves the cargo door open for 20 minutes at a highway stop—the medicine silently spoils. Worse yet:
+If a refrigerated truck’s compressor fails-or a driver leaves the cargo door open for 20 minutes at a highway stop-the medicine silently spoils. Worse yet:
 * **The truck's GPS logs** sit in one system.
 * **The shipment orders and medicine prices** sit in an ERP database.
 * **The delivery scans and weather reports** arrive hours later as raw files.
 
-By the time anyone realizes a shipment overheated, the medicine has already been delivered to a hospital—and finance teams can't even calculate the true rupee loss because medicine prices changed mid-month.
+By the time anyone realizes a shipment overheated, the medicine has already been delivered to a hospital-and finance teams can't even calculate the true rupee loss because medicine prices changed mid-month.
 
 **I built ColdChain360 on Azure and Databricks to connect these scattered signals in real time, catch temperature breaches as continuous incidents, and give operations teams a single command center.**
 
@@ -23,7 +23,7 @@ By the time anyone realizes a shipment overheated, the medicine has already been
 
 Once all data sources were unified into our Gold Star Schema, the platform uncovered four immediate truths:
 
-1. **₹197.12 Lakhs (`₹1.97 Cr`) in Spoilage Losses:** Out of **700 shipments**, **98.7%** stayed safe—but just **9 breached shipments** caused nearly ₹2 Crore in losses, concentrated heavily in high-value biologics (*Trastuzumab* at ~₹118L and *Adalimumab* at ~₹66L).
+1. **₹197.12 Lakhs (`₹1.97 Cr`) in Spoilage Losses:** Out of **700 shipments**, **98.7%** stayed safe-but just **9 breached shipments** caused nearly ₹2 Crore in losses, concentrated heavily in high-value biologics (*Trastuzumab* at ~₹118L and *Adalimumab* at ~₹66L).
 2. **Why Trucks Overheated:** **45.5%** of temperature breaches were gradual thermal drift, **36.4%** were sudden compressor mechanical faults, and **18.2%** happened because a driver left the rear door open.
 3. **One Carrier Drove 98% of the Loss:** **PolarPath Express** accounted for **₹193.42 Lakhs** of total spoilage alongside an average arrival delay of ~88 minutes.
 4. **A Faulty Sensor Caught Before Failure:** By scoring sensor calibration age and battery health (`trust_score`), the system flagged vehicle **`V021`** (`trust_score = 60`, **428 days overdue for calibration**) before its readings could mislead dispatchers.
