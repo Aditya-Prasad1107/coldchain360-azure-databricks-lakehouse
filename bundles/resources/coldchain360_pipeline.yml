@@ -1,9 +1,0 @@
-resources:
-  pipelines:
-    coldchain360_silver:
-      name: coldchain360-silver
-      target: main.coldchain360_silver
-      catalog: main
-      libraries:
-        - file:
-            path: ../../pipelines/pl_coldchain360_silver/silver_pipeline.py
