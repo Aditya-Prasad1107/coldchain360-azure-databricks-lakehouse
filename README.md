@@ -34,3 +34,21 @@ assets/          Architecture and dashboard images
    ```
 
 4. Run `sql_setup/03_incremental_day2.sql` to demonstrate the incremental CDC load.
+
+## Architecture visuals
+
+### Unity Catalog lineage
+
+![Unity Catalog lineage](assets/01_unity_catalog_lineage.png)
+
+### Silver Lakeflow DAG
+
+![Silver Lakeflow DAG](assets/02_silver_lakeflow_dag.png)
+
+### End-to-end workflow job
+
+![End-to-end workflow job](assets/03_e2e_workflow_job.png)
+
+### Executive AI/BI dashboard
+
+![Executive AI/BI dashboard](assets/04_executive_aibi_dashboard.png)
