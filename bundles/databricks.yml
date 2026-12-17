@@ -1,0 +1,12 @@
+bundle:
+  name: coldchain360
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: ${DATABRICKS_HOST}

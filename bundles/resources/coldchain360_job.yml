@@ -1,0 +1,23 @@
+resources:
+  jobs:
+    coldchain360_job:
+      name: coldchain360-e2e
+      tasks:
+        - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: ../../notebooks/01_bronze_sql_ingestion.py
+        - task_key: gold_dimensions
+          depends_on:
+            - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: ../../notebooks/04_gold_dimensions.py
+        - task_key: gold_excursion
+          depends_on:
+            - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: ../../notebooks/05_gold_fact_excursion.py
+        - task_key: gold_sla
+          depends_on:
+            - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: ../../notebooks/06_gold_facts_sla_telemetry.py
