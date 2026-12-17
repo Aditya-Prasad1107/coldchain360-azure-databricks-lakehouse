@@ -1,21 +1,16 @@
--- Temperature excursion alert
-SELECT
-  'TEMPERATURE_EXCURSION' AS alert_type,
-  shipment_id,
-  sensor_id,
-  start_ts,
-  end_ts,
-  max_temperature_c,
-  violation_count
-FROM main.coldchain360_gold.fact_excursion
-WHERE end_ts >= current_timestamp() - INTERVAL 24 HOURS;
+-- alert_high_value_spoilage
 
--- SLA breach alert
-SELECT
-  'SLA_BREACH' AS alert_type,
-  shipment_id,
-  expected_arrival_ts,
-  actual_arrival_ts,
-  variance_hours
-FROM main.coldchain360_gold.fact_shipment_sla
-WHERE sla_status = 'BREACHED';
+SELECT,
+    COUNT(*) AS breach_count,,
+    ROUND(COALESCE(SUM(spoiled_value_inr), 0), 2) AS total_spoiled_inr,,
+    MAX(peak_temp_c) AS worst_temp_c,
+FROM cc_dev.gold.fact_excursion,
+WHERE is_spoilage_breach = TRUE;
+
+-- alert_degraded_sensor_trust
+SELECT,
+	COUNT(*) AS degraded_vehicle_count,,
+	MIN(trust_score) AS lowest_trust_score,
+FROM cc_dev.gold.dim_vehicle_sensor_trust,
+WHERE trust_score < 75;
+
