@@ -1,55 +1,15 @@
--- Cold Chain 360 source schema
-CREATE SCHEMA IF NOT EXISTS main.coldchain360_source
-COMMENT 'Transactional source tables for the cold-chain lakehouse';
 
-CREATE TABLE IF NOT EXISTS main.coldchain360_source.shipment (
-  shipment_id STRING NOT NULL,
-  origin_location STRING,
-  destination_location STRING,
-  carrier STRING,
-  min_temperature_c DECIMAL(5,2),
-  max_temperature_c DECIMAL(5,2),
-  departure_ts TIMESTAMP,
-  expected_arrival_ts TIMESTAMP,
-  status STRING,
-  updated_ts TIMESTAMP,
-  operation STRING
-) USING DELTA
-TBLPROPERTIES ('delta.enableChangeDataFeed' = 'true');
-
-CREATE TABLE IF NOT EXISTS main.coldchain360_source.package (
-  package_id STRING NOT NULL,
-  shipment_id STRING,
-  product_name STRING,
-  lot_number STRING,
-  sensor_id STRING,
-  payload_value DOUBLE,
-  payload_unit STRING,
-  updated_ts TIMESTAMP,
-  operation STRING
-) USING DELTA
-TBLPROPERTIES ('delta.enableChangeDataFeed' = 'true');
-
-CREATE TABLE IF NOT EXISTS main.coldchain360_source.location (
-  location_id STRING NOT NULL,
-  location_name STRING,
-  city STRING,
-  country STRING,
-  location_type STRING,
-  updated_ts TIMESTAMP,
-  operation STRING
-) USING DELTA
-TBLPROPERTIES ('delta.enableChangeDataFeed' = 'true');
-
-CREATE TABLE IF NOT EXISTS main.coldchain360_source.telemetry (
-  telemetry_id STRING NOT NULL,
-  sensor_id STRING,
-  shipment_id STRING,
-  event_ts TIMESTAMP,
-  temperature_c DOUBLE,
-  humidity_pct DOUBLE,
-  battery_pct DOUBLE,
-  latitude DOUBLE,
-  longitude DOUBLE,
-  ingestion_ts TIMESTAMP
-) USING DELTA;
+CREATE SCHEMA cc;
+GO
+CREATE TABLE cc.products(sku VARCHAR(20) PRIMARY KEY, product_name VARCHAR(100), category VARCHAR(30),
+  min_temp_c DECIMAL(5,1), max_temp_c DECIMAL(5,1), unit_cost_inr DECIMAL(12,2), max_excursion_min INT,
+  updated_at DATETIME2 NOT NULL);
+CREATE TABLE cc.facilities(facility_id VARCHAR(10) PRIMARY KEY, facility_name VARCHAR(100), facility_type VARCHAR(20),
+  city VARCHAR(50), lat DECIMAL(9,5), lon DECIMAL(9,5), storage_capacity_units INT, manager_name VARCHAR(80),
+  updated_at DATETIME2 NOT NULL);           -- SCD2 candidate (capacity, manager change)
+CREATE TABLE cc.vehicles(vehicle_id VARCHAR(10) PRIMARY KEY, reg_no VARCHAR(20), carrier_name VARCHAR(60),
+  reefer_model VARCHAR(40), sensor_id VARCHAR(20), last_calibration_date DATE, status VARCHAR(15),
+  updated_at DATETIME2 NOT NULL);           -- SCD2 candidate (sensor swap, calibration)
+CREATE TABLE cc.shipments(shipment_id VARCHAR(20) PRIMARY KEY, origin_facility_id VARCHAR(10), dest_facility_id VARCHAR(10),
+  vehicle_id VARCHAR(10), sku VARCHAR(20), quantity_units INT, planned_departure DATETIME2, planned_arrival DATETIME2,
+  status VARCHAR(20), created_at DATETIME2, updated_at DATETIME2 NOT NULL);   -- incremental via updated_at watermark
